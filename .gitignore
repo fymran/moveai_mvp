@@ -1,0 +1,12 @@
+﻿# Virtual Environments & Python Bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local SQLite Database & Secrets
+/data/
+*.db
+*.sqlite3
+.env

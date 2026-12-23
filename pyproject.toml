@@ -1,0 +1,8 @@
+[project]
+name = "moveai-mvp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "streamlit>=1.35",
+]
