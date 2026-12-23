@@ -8,14 +8,14 @@ from datetime import time
 import pandas as pd
 import streamlit as st
 
-from dispatch_repository import DispatchRepository
-from dispatch_service import DispatchService
-from planning_repository import PlanningRepository
-from planning_service import PlanningService
-from request_repository import RideRequestRepository, configured_database_path
-from request_service import RideRequestService
-from routing import NODES, baseline, distance, make_requests, metrics, plan_routes, travel_minutes
-from ui_charts import (
+from moveai.dispatch_repository import DispatchRepository
+from moveai.dispatch_service import DispatchService
+from moveai.planning_repository import PlanningRepository
+from moveai.planning_service import PlanningService
+from moveai.request_repository import RideRequestRepository, configured_database_path
+from moveai.request_service import RideRequestService
+from moveai.routing import NODES, baseline, distance, make_requests, metrics, plan_routes, travel_minutes
+from moveai.ui_charts import (
     build_distance_comparison_spec,
     build_route_network_spec,
     build_routes_and_occupancy_spec,
@@ -641,6 +641,9 @@ elif view == "Operator console":
             width="stretch",
         ):
             created_samples = dispatch_service.seed_sample_morning_requests(OPERATOR_ID)
+            st.session_state["op_plan_multiselect"] = [
+                r["request_id"] for r in planning_service.list_plannable_requests()
+            ]
             st.toast(f"Added {len(created_samples)} sample morning requests.")
             st.rerun()
 

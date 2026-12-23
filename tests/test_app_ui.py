@@ -5,6 +5,8 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+APP_PATH = str(Path(__file__).resolve().parent.parent / "app.py")
+
 
 class MoveAIAppUITests(unittest.TestCase):
     def setUp(self):
@@ -21,14 +23,14 @@ class MoveAIAppUITests(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_simulation_benchmark_renders_kpis_and_echarts_without_errors(self):
-        at = AppTest.from_file("app.py", default_timeout=15).run()
+        at = AppTest.from_file(APP_PATH, default_timeout=15).run()
         self.assertFalse(at.exception, f"Unexpected exception: {at.exception}")
         # 4 sidebar snapshot metrics + 4 main simulation KPI metrics = 8 metrics
         self.assertEqual(len(at.metric), 8)
         self.assertEqual(len(at.echarts_chart), 3)
 
     def test_end_to_end_passenger_operator_driver_ui_workflow(self):
-        at = AppTest.from_file("app.py", default_timeout=15).run()
+        at = AppTest.from_file(APP_PATH, default_timeout=15).run()
         self.assertFalse(at.exception)
 
         # 1. Switch to Passenger portal and submit a ride request

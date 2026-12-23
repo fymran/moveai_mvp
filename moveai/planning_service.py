@@ -7,9 +7,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Mapping
 
-from planning_repository import PlanningRepository
-from request_service import RideRequestService
-from routing import metrics, plan_routes
+from moveai.planning_repository import PlanningRepository
+from moveai.request_service import RideRequestService
+from moveai.routing import metrics, plan_routes
 
 
 PLANNER_VERSION = "greedy-v1"

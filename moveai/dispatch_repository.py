@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from request_repository import RideRequestRepository
+from moveai.request_repository import RideRequestRepository
 
 
 DEFAULT_DEMO_ACTORS: tuple[tuple[str, str, str], ...] = (

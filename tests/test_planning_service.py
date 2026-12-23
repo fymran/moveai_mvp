@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from planning_repository import PlanningRepository
-from planning_service import PLANNER_VERSION, PlanningService
-from request_repository import RideRequestRepository
-from request_service import RideRequestService
+from moveai.planning_repository import PlanningRepository
+from moveai.planning_service import PLANNER_VERSION, PlanningService
+from moveai.request_repository import RideRequestRepository
+from moveai.request_service import RideRequestService
 
 
 class PlanningServiceTests(unittest.TestCase):

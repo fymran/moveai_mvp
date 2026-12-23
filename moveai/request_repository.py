@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE_PATH = PROJECT_ROOT / "data" / "moveai.db"
 
 

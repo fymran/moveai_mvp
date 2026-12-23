@@ -12,8 +12,5 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 
-# Local Course Reference & Presentation Binaries (kept locally; excluded from app repo)
-404 Not Found Portfolio.pdf
-GROUP PROJECT PORTFOLIO GUIDELINE*.pdf
-ISP624_Ubiquitous_MoveAI_Portfolio.pdf
-*.pptx
+# Local Submission Binaries (Pitch Deck, Portfolio PDF, Rendered Demo MP4)
+/submissions/

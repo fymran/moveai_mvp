@@ -2,6 +2,7 @@
 
 A modular Streamlit + SQLite decision-support and multi-role workflow prototype for coordinating shared home-to-transit-station shuttle rides. Built by **Team Ubiquitous** (UiTM Shah Alam) for **ISP624 (Special Topic in Artificial Intelligence)** and the **Sime Darby Property University Hackathon 2026 (Theme: Planet · Green Transport)**.
 
+> **Live Interactive Prototype:** https://moveaimvp.streamlit.app/  
 > **Scope notice:** MoveAI is an educational prototype and synthetic simulation benchmark. Locations, Manhattan grid distances (1.2 synthetic km per coordinate unit), and constant 24 km/h travel times are illustrative assumptions, not observed road-network or field results. Demo role selectors are clearly labelled educational profiles, not production authentication.
 
 ---
@@ -43,21 +44,30 @@ Passenger submits ──► [submitted] ──(Passenger cancels)──► [canc
 
 ```text
 moveai-mvp/
-├── app.py                     # Multi-role Streamlit 1.69 UI (Simulation, Passenger, Operator, Driver)
-├── ui_charts.py               # Apache ECharts network map & baseline comparison chart specs
-├── routing.py                 # Deterministic greedy route heuristic, baseline comparator, and metrics
-├── request_repository.py      # SQLite persistence & schema migration for ride_requests
-├── request_service.py         # Validation, ownership scoping, and cancellation rules
-├── planning_repository.py     # Immutable SQLite triggers & transactions for planning_runs
-├── planning_service.py        # Versioned draft creation, staleness checks, and atomic approval
-├── dispatch_repository.py     # SQLite persistence for demo_actors, vehicles, assignments, stops, events
-├── dispatch_service.py        # Role-enforced fleet management, conflict checks, and driver progression
-├── test_routing.py            # 35 deterministic routing & metric invariant unit tests
-├── test_request_service.py    # 9 passenger request persistence & validation tests
-├── test_planning_service.py   # 10 draft planning, immutability, migration, and rollback tests
-├── test_dispatch_service.py   # 5 fleet capacity, conflict, role-permission, and lifecycle tests
-├── test_app_ui.py             # End-to-end headless Streamlit AppTest UI workflow verification
-└── .streamlit/config.toml     # MoveAI Green Transport dual-mode theme configuration
+├── app.py                              # Root Streamlit 1.69 entrypoint (Simulation, Passenger, Operator, Driver)
+├── moveai/                             # Core application package
+│   ├── routing.py                      # Deterministic greedy route heuristic, baseline comparator, and metrics
+│   ├── ui_charts.py                    # Apache ECharts network map & baseline comparison chart specs
+│   ├── request_repository.py           # SQLite persistence & schema migration for ride_requests
+│   ├── request_service.py              # Validation, ownership scoping, and cancellation rules
+│   ├── planning_repository.py          # Immutable SQLite triggers & transactions for planning_runs
+│   ├── planning_service.py             # Versioned draft creation, staleness checks, and atomic approval
+│   ├── dispatch_repository.py          # SQLite persistence for demo_actors, vehicles, assignments, stops, events
+│   └── dispatch_service.py             # Role-enforced fleet management, conflict checks, and driver progression
+├── tests/                              # Automated verification suite (61 unit, DB-trigger, and AppTest UI tests)
+│   ├── test_routing.py                 # 35 deterministic routing & metric invariant tests
+│   ├── test_request_service.py         # 9 passenger request persistence & validation tests
+│   ├── test_planning_service.py        # 10 draft planning, immutability, migration, and rollback tests
+│   ├── test_dispatch_service.py        # 5 fleet capacity, conflict, role-permission, and lifecycle tests
+│   └── test_app_ui.py                  # 2 end-to-end headless Streamlit AppTest UI workflow tests
+├── docs/                               # Project & ISP624 Design Thinking documentation
+│   ├── ISP624_Design_Thinking_Portfolio.md
+│   ├── DEVELOPMENT_PLAN.md
+│   ├── PROJECT_BRIEF.md
+│   └── demo_video/                     # 5-minute demo script, verified results, and checklists
+├── .streamlit/config.toml              # MoveAI Green Transport dual-mode theme configuration
+├── pyproject.toml & uv.lock            # Reproducible Python 3.11+ package manifest
+└── requirements.txt                    # Streamlit Community Cloud deployment requirements
 ```
 
 ---
@@ -83,7 +93,7 @@ By default, SQLite stores local operational records in `data/moveai.db` (git-ign
 ## Run automated test suite
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v
+uv run python -m unittest discover -v
 ```
 
 All tests use Python's built-in `unittest` and Streamlit's headless `AppTest` framework with temporary SQLite databases.

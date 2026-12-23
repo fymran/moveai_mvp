@@ -8,8 +8,8 @@ from decimal import Decimal
 from numbers import Integral, Real
 from typing import Any
 
-from routing import NODES
-from request_repository import RideRequestRepository
+from moveai.routing import NODES
+from moveai.request_repository import RideRequestRepository
 
 
 TRANSIT_STATION = "Transit Station"

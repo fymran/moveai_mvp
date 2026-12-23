@@ -15,7 +15,7 @@
 
 **Clickable Digital Artefacts:**
 - **GitHub Source & Test Suite (61 automated tests):** https://github.com/fymran/moveai_mvp
-- **Live Interactive Multi-Role Prototype (Streamlit Cloud):** https://moveai-mvp.streamlit.app *(deploy directly from `fymran/moveai_mvp` → `app.py`)*
+- **Live Interactive Multi-Role Prototype (Streamlit Cloud):** https://moveaimvp.streamlit.app/ *(deploy directly from `fymran/moveai_mvp` → `app.py`)*
 
 ---
 
@@ -137,7 +137,7 @@ Criteria are scored 1 (Low) to 5 (High), weighted by user pain points and real-w
   4. **Driver Manifest:** Role-scoped driver view displaying assigned stops in sequence, progress indicator, `Start shuttle trip` trigger, stop-by-stop pickup confirmation with driver notes, and chronological audit log.
 
 ### Clickable Prototype & Repository Links
-- **Live Prototype App:** https://moveai-mvp.streamlit.app
+- **Live Prototype App:** https://moveaimvp.streamlit.app
 - **GitHub Repository:** https://github.com/fymran/moveai_mvp
 
 ### Task-Based User Walkthroughs

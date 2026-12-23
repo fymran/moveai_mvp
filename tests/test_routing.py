@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 
-from routing import baseline, metrics, plan_routes
+from moveai.routing import baseline, metrics, plan_routes
 
 
 def request(rid, pickup="North Homes", minute=450, passengers=1, wait=10,

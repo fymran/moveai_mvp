@@ -7,10 +7,10 @@ from datetime import datetime, timezone
 from numbers import Integral
 from typing import Any
 
-from dispatch_repository import DispatchRepository
-from planning_repository import PlanningRepository
-from request_service import RideRequestService
-from routing import distance, travel_minutes
+from moveai.dispatch_repository import DispatchRepository
+from moveai.planning_repository import PlanningRepository
+from moveai.request_service import RideRequestService
+from moveai.routing import distance, travel_minutes
 
 
 def _utc_timestamp() -> str:

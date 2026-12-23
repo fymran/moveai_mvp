@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from request_repository import RideRequestRepository
+from moveai.request_repository import RideRequestRepository
 
 
 class PlanningRepository:

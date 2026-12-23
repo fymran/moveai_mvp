@@ -4,8 +4,8 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from request_repository import RideRequestRepository
-from request_service import RideRequestService
+from moveai.request_repository import RideRequestRepository
+from moveai.request_service import RideRequestService
 
 
 class RideRequestServiceTests(unittest.TestCase):

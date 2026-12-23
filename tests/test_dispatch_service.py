@@ -3,12 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from dispatch_repository import DispatchRepository
-from dispatch_service import DispatchService
-from planning_repository import PlanningRepository
-from planning_service import PlanningService
-from request_repository import RideRequestRepository
-from request_service import RideRequestService
+from moveai.dispatch_repository import DispatchRepository
+from moveai.dispatch_service import DispatchService
+from moveai.planning_repository import PlanningRepository
+from moveai.planning_service import PlanningService
+from moveai.request_repository import RideRequestRepository
+from moveai.request_service import RideRequestService
 
 
 class DispatchServiceTests(unittest.TestCase):
