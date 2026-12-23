@@ -20,17 +20,17 @@ areas and public transport stations.
 The target is a functional educational/portfolio prototype, not a
 production transport service.
 
-## 2. Current baseline from the audit
+## 2. Current implementation status (Updated 23 December 2026)
 
-Repository: `C:\Users\Hafiy Imran\Desktop\moveai_mvp`
+Repository: `c:\Users\Hafiy Imran\Projects\active\moveai-mvp`
 
-Files reported: - `app.py` --- Streamlit simulation dashboard. -
-`routing.py` --- synthetic request generation, validation, greedy
-planner, baseline, and metrics. - `test_routing.py` --- routing and
-metric tests. - `requirements.txt` --- Streamlit and pandas. -
-`README.md` --- present but untracked. - `README1.md` --- tracked file
-reported deleted. - `MOVEAI_PROJECT_BRIEF_UPDATED.md` and `demo_video/`
-materials. - `.venv/`, `__pycache__/`, `.git/`.
+Implemented modules (Phases 0–4 completed):
+- `app.py` & `ui_charts.py` --- Multi-role Streamlit 1.69 web application (`Simulation benchmark`, `Passenger portal`, `Operator console`, `Driver manifest`) with Apache ECharts corridor maps, baseline comparison charts, and `.streamlit/config.toml` dual-mode Green Transport theming.
+- `routing.py` --- Deterministic greedy route-planning heuristic, fair individual-trip baseline, and hand-verifiable service/operating metrics.
+- `request_repository.py` & `request_service.py` --- Phase 1 SQLite passenger request persistence, validation, ownership scoping, cancellation rules, and safe foreign-key-aware schema migration.
+- `planning_repository.py` & `planning_service.py` --- Phase 2 immutable planning run drafts, staleness protection, served/unserved accounting, and atomic operator approval.
+- `dispatch_repository.py` & `dispatch_service.py` --- Phase 3 managed shuttle fleet inventory, driver roster availability, role-enforced route dispatch, capacity/conflict checks, sequential stop completion, and trip event logging.
+- `test_routing.py`, `test_request_service.py`, `test_planning_service.py`, `test_dispatch_service.py`, `test_app_ui.py` --- Automated unit, integration, migration, authorization, and headless Streamlit `AppTest` UI tests.
 
 ### Checks reported as passed
 
